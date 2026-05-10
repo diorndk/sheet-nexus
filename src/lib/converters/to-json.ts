@@ -153,3 +153,63 @@ export function toCsv(
     };
   }
 }
+export interface ApiMockOptions {
+  resourceName?: string;       // e.g. "users" → { "users": [...] }
+  withPagination?: boolean;    // adds total, page, pageSize
+  pageSize?: number;
+  pretty?: boolean;
+  includeEmptyValues?: boolean;
+}
+
+export function toApiMock(
+  data: SheetData,
+  headers: string[],
+  options: ApiMockOptions = {}
+): Result<{ data: string; rowCount: number }> {
+  try {
+    const {
+      resourceName = 'data',
+      withPagination = false,
+      pageSize = 10,
+      pretty = true,
+      includeEmptyValues = false,
+    } = options;
+
+    if (data.length === 0 || headers.length === 0) {
+      return { success: false, error: 'Data is empty' };
+    }
+
+    const rows = data.map((row) => {
+      const obj: Record<string, any> = {};
+      headers.forEach((h) => {
+        const v = row[h];
+        if (includeEmptyValues || (v !== null && v !== undefined && v !== '')) {
+          obj[h] = escapeForJson(v);
+        }
+      });
+      return obj;
+    });
+
+    const payload: Record<string, any> = {
+      [resourceName]: rows,
+    };
+
+    if (withPagination) {
+      payload.total = rows.length;
+      payload.page = 1;
+      payload.pageSize = pageSize;
+      payload.totalPages = Math.ceil(rows.length / pageSize);
+    }
+
+    const jsonString = pretty
+      ? JSON.stringify(payload, null, 2)
+      : JSON.stringify(payload);
+
+    return { success: true, data: { data: jsonString, rowCount: rows.length } };
+  } catch (err) {
+    return {
+      success: false,
+      error: `Failed to generate API mock: ${err instanceof Error ? err.message : 'Unknown error'}`,
+    };
+  }
+}

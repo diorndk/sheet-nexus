@@ -1,4 +1,5 @@
 import type { Result } from './sheet';
+import type { NamingConvention } from '@/lib/validators/header';
 
 export type SqlDialect = 'mysql' | 'postgresql' | 'oracle' | 'mssql';
 
@@ -18,12 +19,14 @@ export interface CreateTableOptions {
   dialect: SqlDialect;
   tableName: string;
   ifNotExists?: boolean;
+  namingConvention?: NamingConvention;
 }
 
 export interface InsertQueryOptions {
   dialect: SqlDialect;
   tableName: string;
   useParameterized?: boolean;
+  namingConvention?: NamingConvention;
 }
 
 export interface ProcedureOptions {
