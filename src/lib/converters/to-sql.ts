@@ -43,7 +43,7 @@ export function toCreateTableQuery(
       return { success: false, error: 'Data is empty' };
     }
 
-    const sanitized = sanitizeHeaders(headers);
+    const sanitized = sanitizeHeaders(headers, options.namingConvention ?? 'snake_case');
     const { tableName, dialect, ifNotExists = true } = options;
 
     // Detect column types from data
@@ -104,7 +104,7 @@ export function toInsertQuery(
       return { success: false, error: 'Data is empty' };
     }
 
-    const sanitized = sanitizeHeaders(headers);
+    const sanitized = sanitizeHeaders(headers, options.namingConvention ?? 'snake_case');
     const { tableName, dialect, useParameterized = false } = options;
 
     let query = '';

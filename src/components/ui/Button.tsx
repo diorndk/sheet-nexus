@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils/cn';
 import React from 'react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
 }
@@ -21,22 +21,28 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const variantClasses = {
-      primary: 'bg-blue-600 text-white hover:bg-blue-700 disabled:bg-blue-400',
-      secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300 disabled:bg-gray-100',
-      outline: 'border border-gray-300 bg-white text-gray-900 hover:bg-gray-50 disabled:bg-gray-50',
-      danger: 'bg-red-600 text-white hover:bg-red-700 disabled:bg-red-400',
+      primary:
+        'bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 focus:ring-indigo-500 active:scale-[0.98] disabled:bg-indigo-400',
+      secondary:
+        'bg-slate-100 text-slate-700 hover:bg-slate-200 focus:ring-slate-400 disabled:bg-slate-50',
+      outline:
+        'border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50 focus:ring-slate-300 disabled:bg-slate-50',
+      ghost:
+        'text-slate-600 hover:bg-slate-100 focus:ring-slate-300 disabled:text-slate-300',
+      danger:
+        'bg-red-600 text-white shadow-sm hover:bg-red-700 focus:ring-red-500 active:scale-[0.98] disabled:bg-red-400',
     };
 
     const sizeClasses = {
-      sm: 'px-3 py-1.5 text-sm',
-      md: 'px-4 py-2 text-base',
-      lg: 'px-6 py-3 text-lg',
+      sm: 'px-3 py-1.5 text-xs gap-1.5',
+      md: 'px-4 py-2.5 text-sm gap-2',
+      lg: 'px-6 py-3 text-base gap-2',
     };
 
     return (
       <button
         className={cn(
-          'btn rounded-lg font-medium transition-colors duration-200 disabled:cursor-not-allowed',
+          'btn rounded-xl font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60',
           variantClasses[variant],
           sizeClasses[size],
           className
@@ -45,7 +51,23 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         {...props}
       >
-        {isLoading ? 'Loading...' : children}
+        {isLoading ? (
+          <>
+            <svg
+              className="h-4 w-4 animate-spin"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <circle cx="12" cy="12" r="10" strokeOpacity="0.25" />
+              <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
+            </svg>
+            Loading...
+          </>
+        ) : (
+          children
+        )}
       </button>
     );
   }

@@ -41,7 +41,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     return (
       <div
         className={cn(
-          'flex gap-4 rounded-lg border p-4',
+          'flex gap-4 rounded-xl border p-4',
           typeClasses[type],
           className
         )}
